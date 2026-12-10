@@ -1,0 +1,355 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sectionTitle {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #f3f6fc;
+}
+
+.albumsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 18px;
+}
+@media (max-width: 768px) {
+  .albumsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+.albumCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: #111520;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.albumCard:hover {
+  background: #171d2c;
+  border-color: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+.albumCover {
+  width: 100%;
+  aspect-ratio: 1/1;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 8px;
+}
+
+.albumTitle {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #f3f6fc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.albumArtist {
+  font-size: 0.82rem;
+  color: #9aa5be;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.genresRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.genreChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #171d2c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f3f6fc;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.genreChip:hover {
+  background: rgba(124, 92, 255, 0.2);
+  border-color: #7c5cff;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.input,
+.select,
+.textarea {
+  background: #111520;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #f3f6fc;
+  padding: 9px 12px;
+  font-size: 0.9rem;
+}
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #7c5cff;
+}
+
+.input {
+  min-width: 240px;
+  flex: 1;
+}
+
+.textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.btnPrimary {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.btnPrimary:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+.btnPrimary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btnPrimary {
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: #7c5cff;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: filter 0.15s ease;
+}
+.btnPrimary:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.btnSecondary {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.btnSecondary:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+.btnSecondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btnSecondary {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #171d2c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #9aa5be;
+  font-size: 0.84rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btnSecondary:hover:not(:disabled) {
+  background: #1e2639;
+  color: #f3f6fc;
+}
+
+.btnActiveFav {
+  color: #f43f5e;
+  border-color: rgba(244, 63, 94, 0.4);
+  background: rgba(244, 63, 94, 0.12);
+}
+
+.trackList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trackItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #111520;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  transition: background-color 0.15s ease;
+}
+.trackItem:hover {
+  background: #171d2c;
+}
+@media (max-width: 768px) {
+  .trackItem {
+    flex-wrap: wrap;
+  }
+}
+
+.trackPlayBtn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.trackPlayBtn:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+.trackPlayBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.trackPlayBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+}
+.trackPlayBtn:hover .trackItemTitle {
+  color: #22d3ee;
+}
+
+.trackThumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  flex-shrink: 0;
+}
+
+.trackItemMeta {
+  min-width: 0;
+  flex: 1;
+}
+
+.trackItemTitle {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #f3f6fc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackItemSub {
+  font-size: 0.8rem;
+  color: #9aa5be;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.albumHeader {
+  display: flex;
+  gap: 24px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.albumHeroCover {
+  width: 200px;
+  height: 200px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.albumHeroInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 640px;
+}
+
+.mutedText {
+  color: #9aa5be;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.statusMsg {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: #f3f6fc;
+  font-size: 0.88rem;
+}
+
+.playlistRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #111520;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.playlistLink {
+  color: #f3f6fc;
+  font-weight: 600;
+  text-decoration: none;
+}
+.playlistLink:hover {
+  color: #22d3ee;
+}
+
+.ioSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}/*# sourceMappingURL=Pages.module.css.map */

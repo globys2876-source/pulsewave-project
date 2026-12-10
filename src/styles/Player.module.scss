@@ -1,0 +1,165 @@
+@use './tokens' as *;
+@use './mixins' as *;
+
+.playerBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: $player-height-desktop;
+  background: rgba(17, 21, 32, 0.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid $border-strong;
+  display: grid;
+  grid-template-columns: 1.2fr 1.6fr 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  z-index: 40;
+
+  @include respond-to(mobile) {
+    bottom: 56px;
+    height: 76px;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 6px 12px;
+  }
+}
+
+.trackInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.coverThumb {
+  width: 52px;
+  height: 52px;
+  border-radius: $radius-sm;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid $border-subtle;
+
+  @include respond-to(mobile) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.trackMeta {
+  min-width: 0;
+}
+
+.trackTitle {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: $text-primary;
+  @include truncate;
+}
+
+.trackArtist {
+  font-size: 0.8rem;
+  color: $text-secondary;
+  @include truncate;
+}
+
+.errorBanner {
+  font-size: 0.75rem;
+  color: $danger;
+  margin-top: 2px;
+  @include truncate;
+}
+
+.centerControls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+
+  @include respond-to(mobile) {
+    gap: 4px;
+  }
+}
+
+.buttonsRow {
+  @include flex-center(8px);
+}
+
+.seekRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  font-size: 0.75rem;
+  color: $text-secondary;
+  font-variant-numeric: tabular-nums;
+
+  @include respond-to(mobile) {
+    display: none;
+  }
+}
+
+.rightControls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+
+  @include respond-to(mobile) {
+    display: none;
+  }
+}
+
+.range {
+  width: 100%;
+  accent-color: $accent-primary;
+  cursor: pointer;
+}
+
+.volumeRange {
+  width: 96px;
+  accent-color: $accent-primary;
+  cursor: pointer;
+}
+
+.iconBtn {
+  @include interactive-reset;
+  @include flex-center(0);
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-pill;
+  color: $text-secondary;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: $bg-hover;
+    color: $text-primary;
+  }
+}
+
+.iconBtnActive {
+  color: $accent-secondary;
+  background: rgba(34, 211, 238, 0.12);
+}
+
+.playBtn {
+  @include interactive-reset;
+  @include flex-center(0);
+  width: 42px;
+  height: 42px;
+  border-radius: $radius-pill;
+  background: $accent-primary;
+  color: #fff;
+  transition: filter 0.15s ease, transform 0.1s ease;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
